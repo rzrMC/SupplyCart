@@ -27,10 +27,31 @@
   A mod with logs of its own (Build Mode+) passes attach = true: then rzrlog leaves session.log, errors.log, the
   crash recorder and README.txt to the mod (same file names) and only adds the marker, crash_latest.txt and the report.
 ]]
-local M = { VERSION = "1.0.0" }
+local M = { VERSION = "1.1.0" }
 
 -- the mods of the family; a new mod also finds the others by the marker file each one writes (out/rzrlog.txt)
 M.FAMILY = { "BuildModePlus", "SupplyCart" }
+
+-- The ones that run right now also tell each other their names (1.1.0): a mod that isn't in the list above is found
+-- too, also when it was copied in by hand and so isn't in the launcher's load order. UE4SS shares the value between
+-- mods; _G is for mods that live in the same Lua state.
+local SHARED = "rzrlog_mods"
+local function running(add_id)
+  local s = ""
+  pcall(function() local v = ModRef:GetSharedVariable(SHARED); if type(v) == "string" then s = v end end)
+  local g = rawget(_G, SHARED)
+  if type(g) == "string" then s = s .. "," .. g end
+  local list, seen = {}, {}
+  if add_id then s = s .. "," .. add_id end
+  for id in s:gmatch("[%w_]+") do if not seen[id] then seen[id] = true; list[#list + 1] = id end end
+  if add_id then
+    local all = table.concat(list, ",")
+    rawset(_G, SHARED, all)
+    pcall(function() ModRef:SetSharedVariable(SHARED, all) end)
+  end
+  return list
+end
+M.running = running
 
 local ROOT = "../../../"          -- the game folder, from Win64 (where the game runs)
 
@@ -71,6 +92,7 @@ local function family()
   local ids, seen = {}, {}
   local function add(id) if id and id ~= "" and not seen[id] then seen[id] = true; ids[#ids + 1] = id end end
   for _, id in ipairs(M.FAMILY) do add(id) end
+  for _, id in ipairs(running()) do add(id) end
   local lo = read(ROOT .. "DCTMods/load_order.txt")
   if lo then
     for line in lo:gmatch("[^\r\n]+") do
@@ -110,6 +132,7 @@ function M.new(o)
     return false
   end
   L.file = file
+  running(L.id)
 
   -- the last run's logs become the _prev ones
   if not o.attach then pcall(function()

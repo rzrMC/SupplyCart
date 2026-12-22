@@ -5,6 +5,7 @@
 -- something is in the way (the game's own move only takes grid spots). When you park it, the game moves it onto the
 -- grid, so the game knows where it stands. Only the host pushes carts for now.
 local Hint = require("hint")
+local Leaving = require("leaving")
 
 local cfg = DCT.config({ key = "H", slow = true, grid = true, hints = true, crash_recorder = true, verbose = false })
 local KEY = tostring(cfg.key or "H")
@@ -696,10 +697,17 @@ local function game_keys_check()
   end
 end
 
+local in_world = false
 DCT.on("map_loaded", function()
+  if in_world then                        -- back from a game: the game saved itself, the mods' data has to follow
+    in_world = false
+    local n, why = Leaving.write()
+    log("left the game, data of %d mods written%s", n, why and (": " .. why) or "")
+  end
   DCT.after(5000, function() if not DCT.save_data() then L.in_game(false) end end)
 end)
 DCT.on("game_ready", function()
+  in_world = true
   L.in_game(true)
   L.bb("game ready")
   lifted = {}
