@@ -4,7 +4,7 @@ A rolling supply cart for Data Center Tycoon. It holds parts just like a supply 
 
 Unofficial fan mod, not made by or affiliated with the devs.
 
-![The supply cart](docs/cart.png)
+![The supply cart in game, loaded with parts](docs/ingame.png)
 
 **[Download](../../releases/latest)** · **[Report a bug](https://github.com/rzrMC/SupplyCart/issues/new?template=bug_report.yml)** · **[Suggest something](https://github.com/rzrMC/SupplyCart/issues/new?template=feature_request.yml)** · [Changelog](CHANGELOG.md) · [My other mods](https://github.com/topics/rzrmc-dct-mods)
 
