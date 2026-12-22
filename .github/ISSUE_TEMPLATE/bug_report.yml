@@ -5,8 +5,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time. The more of this you fill in, the faster I can fix it.
-        Easiest: look at a cart in game and press **Ctrl+Shift+F5**. That saves `DCTMods\SupplyCart\out\report.txt`, with everything I need in one file (and the logs of my other mods, if you run them). It only records what the mods did, nothing personal.
+        Thanks for taking the time. The quick way fills in most of this form for you:
+        1. In the game, press **Ctrl+Shift+F5**. After a crash: start the game again and press it then.
+        2. Open the mod's `out` folder (`DCTMods\SupplyCart\out`). `report.txt` and `Report a bug.url` are in there now.
+        3. Double-click `Report a bug.url`. It opens this form with the version, game version, install and mod list already filled in.
+        4. Say what happened and drag `report.txt` into the log box at the bottom.
+
+        One report covers all of my mods you have. It only holds what the mods did, nothing personal.
 
   - type: textarea
     id: what
@@ -44,8 +49,8 @@ body:
     id: version
     attributes:
       label: Supply Cart version
-      description: First line of `session.log`, or the version the launcher shows
-      placeholder: "0.1.0"
+      description: At the top of `report.txt`, or what the launcher shows
+      placeholder: "0.1.2"
     validations:
       required: true
 
@@ -53,30 +58,26 @@ body:
     id: game
     attributes:
       label: Game version
-      description: Bottom right of the game's main menu
+      description: At the top of `report.txt`, or bottom right of the game's main menu
       placeholder: "1.0.2b"
     validations:
       required: true
 
-  - type: dropdown
+  - type: input
     id: install
     attributes:
-      label: How did you install it?
-      options:
-        - ModRack launcher
-        - By hand (DCTMods folder)
-        - Not sure
+      label: Where is it installed?
+      description: The DCTMods folder (that is where the ModRack launcher puts it)
+      placeholder: DCTMods folder (ModRack launcher)
     validations:
       required: true
 
-  - type: dropdown
+  - type: input
     id: play
     attributes:
       label: Single player or co-op?
-      options:
-        - Single player
-        - Co-op, I'm the host
-        - Co-op, I joined someone
+      description: Single player, co-op as the host, or co-op in someone else's game
+      placeholder: Single player
     validations:
       required: true
 
@@ -84,8 +85,8 @@ body:
     id: mods
     attributes:
       label: Other mods you run
-      description: The launcher lists them, or look in `ue4ss\Mods\mods.txt` and the `DCTMods` folder. Write "none" if it's just the DCT ModKit and Supply Cart.
-      placeholder: DCT ModKit 0.8.8, Build Mode+ 1.5.2, Floor Tiles
+      description: At the top of `report.txt`, or look in the launcher. Write "none" if it's just the DCT ModKit and Supply Cart.
+      placeholder: DCT ModKit 0.8.8, Build Mode+ 1.5.4, Floor Tiles
     validations:
       required: true
 
@@ -94,9 +95,9 @@ body:
     attributes:
       label: Log files
       description: |
-        Drag the files into this box. Best is `report.txt` (Ctrl+Shift+F5 in game). Otherwise `session.log` (or `session_prev.log` if you already restarted the game).
-        If the game crashed, also `crash_latest.txt`.
-      placeholder: Drop the files here
+        Drag `report.txt` into this box (Ctrl+Shift+F5 in the game makes it).
+        No report? Then `session.log` and `errors.log` from the mod's `out` folder, and `crash_latest.txt` if the game crashed.
+      placeholder: Drop the file here
     validations:
       required: false
 
