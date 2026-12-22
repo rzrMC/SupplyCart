@@ -1,0 +1,24 @@
+name: Suggest something
+description: An idea for Supply Cart, or something that could work better
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      placeholder: A bigger cart for whole crates...
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it help with?
+      description: What are you doing in the game when you miss it? This helps more than you'd think.
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        Heads up: Supply Cart won't add anything that gives free money or works around the game's prices. Those aren't allowed on the official Discord, and they'd get the mod pulled from the launcher.

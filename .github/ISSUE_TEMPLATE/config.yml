@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Install help
+    url: https://github.com/rzrMC/SupplyCart#install
+    about: Not loading, or not sure where the folder goes? The install steps are in the README.
+  - name: Bug in the game itself
+    url: https://store.steampowered.com/app/5458740
+    about: If it also happens with all mods turned off, it's a game bug. Report those on the game's official Discord (#bug-reports), linked from its Steam page.

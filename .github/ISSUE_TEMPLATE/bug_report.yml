@@ -1,0 +1,111 @@
+name: Report a bug
+description: Something in Supply Cart broke, crashed or does the wrong thing
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. The more of this you fill in, the faster I can fix it.
+        Easiest: look at a cart in game and press **Ctrl+Shift+F5**. That saves `DCTMods\SupplyCart\out\report.txt`, with everything I need in one file (and the logs of my other mods, if you run them). It only records what the mods did, nothing personal.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+      placeholder: I pushed the cart into the corner and it went through the wall...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: How do I make it happen?
+      description: The steps, if you know them. "It just happens sometimes" is fine too.
+      placeholder: |
+        1. Put two large blades on a cart
+        2. Press H and push it toward the parcel station
+        3. Park it next to the wall
+    validations:
+      required: false
+
+  - type: dropdown
+    id: crashed
+    attributes:
+      label: Did the game crash?
+      options:
+        - "No"
+        - "Yes, the game closed"
+        - "It froze"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Supply Cart version
+      description: First line of `session.log`, or the version the launcher shows
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: game
+    attributes:
+      label: Game version
+      description: Bottom right of the game's main menu
+      placeholder: "1.0.2b"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options:
+        - ModRack launcher
+        - By hand (DCTMods folder)
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: play
+    attributes:
+      label: Single player or co-op?
+      options:
+        - Single player
+        - Co-op, I'm the host
+        - Co-op, I joined someone
+    validations:
+      required: true
+
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods you run
+      description: The launcher lists them, or look in `ue4ss\Mods\mods.txt` and the `DCTMods` folder. Write "none" if it's just the DCT ModKit and Supply Cart.
+      placeholder: DCT ModKit 0.8.8, Build Mode+ 1.5.2, Floor Tiles
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log files
+      description: |
+        Drag the files into this box. Best is `report.txt` (Ctrl+Shift+F5 in game). Otherwise `session.log` (or `session_prev.log` if you already restarted the game).
+        If the game crashed, also `crash_latest.txt`.
+      placeholder: Drop the files here
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Quick checks
+      options:
+        - label: I fully restarted the game after installing or updating the mod
+          required: false
+        - label: It still happens with only UE4SS and the DCT ModKit plus Supply Cart turned on
+          required: false
