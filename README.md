@@ -64,12 +64,12 @@ Pick a different key if H is taken. The mod checks the game's own keys when a sa
 | H | Grab a cart you're looking at / park it |
 | E | Put a part on the cart / take one off (the game's own key) |
 | Ctrl+Shift+H | Turn the supply shelf you're looking at into a cart, or a cart back into a plain shelf |
-| Ctrl+Shift+F5 | Save a bug report (`out\report.txt`) |
+| Ctrl+Shift+F5 | Make a bug report |
 | Ctrl+Shift+F6 | Switch the cart look off and on, to see the shelf underneath |
 
 ## Is it safe / is it a cheat?
 
-It's four Lua scripts (`main.lua`, `hint.lua`, `leaving.lua` and `rzrlog.lua`), a 3D model and a picture. No DLLs, no exe, no internet, no shell commands. It writes its logs in its own `out` folder, and a small list of which shelves are carts next to your save in `DCTMods\_saves\SupplyCart` (through the ModKit). For a bug report it also reads the logs of my other mods, if you have them, so everything is in one file.
+It's four Lua scripts (`main.lua`, `hint.lua`, `leaving.lua` and `rzrlog.lua`), a 3D model and a picture. No DLLs, no exe, no internet, no shell commands. It writes its logs in its own `out` folder, and a small list of which shelves are carts next to your save in `DCTMods\_saves\SupplyCart` (through the ModKit). For a bug report it also reads UE4SS's own log and the logs of my other mods, if you have them, and saves the report in the `out` folder of each of them.
 
 It doesn't give you anything. A cart costs what a shelf costs, and it holds what a shelf holds.
 
@@ -85,26 +85,36 @@ Delete the `SupplyCart` folder. Your carts turn back into plain supply shelves w
 
 ## Found a bug?
 
-**[Report it here](https://github.com/rzrMC/SupplyCart/issues/new?template=bug_report.yml)**. It's a short form, and it asks for everything I need. You can also post in the Supply Cart thread on the game's Discord (#mod-showcase).
+**[Report it here](https://github.com/rzrMC/SupplyCart/issues/new?template=bug_report.yml)**. The mod fills in most of the form for you, see below. You can also post in the Supply Cart thread on the game's Discord (#mod-showcase).
 
 First check it's really Supply Cart: if it still happens with all mods off, it's a game bug, and those go to the game's own #bug-reports.
 
-### The log files
+### Sending a good bug report
 
-Supply Cart keeps logs in its `out` folder: `DCTMods\SupplyCart\out\` (in Steam: right-click the game > Manage > Browse local files, then go from there).
+1. In the game, press **Ctrl+Shift+F5**. After a crash: start the game again and press it then.
+2. Open Supply Cart's `out` folder:
+   `DCTMods\SupplyCart\out\`
+3. Double-click **`Report a bug.url`**. It opens the bug form with the version, game version, install and mod list already filled in.
+4. Say what happened, and drag **`report.txt`** into the log box at the bottom.
 
-The easy way: **look at a cart and press Ctrl+Shift+F5** before you quit. That saves `report.txt` with what the mod sees right now (where each cart is, what's on it, how it's drawn), plus all the log files below. If you also run [Build Mode+](https://github.com/rzrMC/BuildModePlus), its logs go in the same file. Just drag `report.txt` into the bug form.
+(In Steam: right-click the game > Manage > Browse local files, then go from there.)
 
-| File | What's in it | Send it when |
-|---|---|---|
-| `report.txt` | Everything below, for all my mods you have, plus what the mod sees right now | Always, if you can |
-| `session.log` | What the mod did this session: version, carts found, anything that went wrong | Always |
-| `session_prev.log` | The same, from the time before | You restarted the game since the bug |
-| `blackbox_prev.txt` | The last things the mod did before the game closed | The game crashed |
-| `crash_latest.txt` | A crash report the mod writes on the next start, if the game closed while you were playing | The game crashed |
-| `errors.log` | Every warning and error, kept across sessions | Only if I ask |
+One report covers all of my mods. If you also have [Build Mode+](https://github.com/rzrMC/BuildModePlus), you still press the keys once, and every mod's `out` folder gets the same `report.txt`.
 
-There's nothing personal in them: no Windows username, no Steam ID, only what the mod did. File paths are cut down to the game folder.
+<details><summary>What's in the out folder</summary>
+
+| File | What's in it |
+|---|---|
+| `report.txt` | The answers for the bug form, what went wrong at a glance, what my mods know right now, the last things they did in order, and all the logs below |
+| `Report a bug.url` | A link to the bug form with those answers in it |
+| `session.log`, `session_prev.log` | What the mod did this session, and the one before |
+| `errors.log` | Warnings and errors of every session |
+| `blackbox.txt`, `blackbox_prev.txt` | The crash recorder: the last few hundred things the mod did |
+| `crash_latest.txt` | Written on the next start if the game closed while you were playing |
+
+</details>
+
+There's nothing personal in them: no Windows username, no Steam ID, and file paths are cut down to the game folder. The report does list the mods you have installed. Nothing gets sent by itself, you decide what goes in the form.
 
 ### Known issues
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+- Bug reports got a lot easier. Ctrl+Shift+F5 makes `report.txt` and a `Report a bug.url` link that opens the bug form with your versions, install and mod list already filled in
+- New log system, the same one in all of my mods. With more than one of them you get one report and one message instead of one from each, with everything they did in one list
+
 ## 0.1.1
 - Fixed: if you pushed a cart and then left the game without pressing Save first, the cart could be a plain supply shelf the next time you loaded. The game saves itself when you leave, but where your carts stood wasn't saved along with it. Now it is
 - Bug reports also find my other mods when they were installed by hand
