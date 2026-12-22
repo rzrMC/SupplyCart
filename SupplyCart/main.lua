@@ -12,12 +12,14 @@ local KEY = tostring(cfg.key or "H")
 local ID = "SupplyCart"
 local VERSION = tostring(DCT.mod and DCT.mod.version or "?")
 
--- logs: the same as rzr's other mods (rzrlog.lua), in this mod's out folder. The report key puts the logs of all of
--- them in one file.
+-- logs: rzrlog.lua, the same file in all of rzr's mods. It writes into this mod's out folder, and Ctrl+Shift+F5 makes
+-- one bug report for all of them.
 local RL = require("rzrlog")
+local report_now                          -- what the mod knows right now (further down), for the bug report
 local push                                -- the cart being pushed (further down), for the crash recorder's state line
-local L = RL.new({ id = ID, title = "Supply Cart", version = VERSION, dir = DCT.mod and DCT.mod.dir,
-  recorder = cfg.crash_recorder ~= false,
+local L = RL.new({ id = ID, title = "Supply Cart", version = VERSION, dir = DCT.mod and DCT.mod.dir, repo = "rzrMC/SupplyCart",
+  after = function(ms, fn) DCT.after(ms, fn) end, toast = function(text) DCT.toast(text, "info") end,
+  now = function() return report_now() end, recorder = cfg.crash_recorder ~= false,
   print = function(lv, text) if lv >= 3 then DCT.warn("%s", text) else DCT.log("%s", text) end end,
   state = function() return string.format("pushing=%s riding=%s", tostring(push ~= nil), tostring(push and push.attached or false)) end })
 L.verbose(cfg.verbose == true)
@@ -771,8 +773,8 @@ DCT.key("H", { "CONTROL", "SHIFT" }, function()
   end)
 end)
 
--- the report key: one file with what the mod knows now and the logs of all of rzr's mods (out\report.txt)
-local function report_now()
+-- what the mod knows right now, for the bug report
+report_now = function()
   local lines = {}
   local function add(f, ...) lines[#lines + 1] = string.format(f, ...) end
   local n = 0
@@ -798,12 +800,9 @@ local function report_now()
     model_off and "off" or (model and "on" or "missing"), tostring(DCT.version))
   add("settings: slow %s, grid %s, hints %s, crash recorder %s, verbose %s", tostring(cfg.slow), tostring(cfg.grid),
     tostring(cfg.hints), tostring(cfg.crash_recorder), tostring(cfg.verbose))
-  local text = table.concat(lines, "\n")
-  L.info("report:\n%s", text)
-  L.report(text)
-  DCT.toast("Supply Cart: bug report saved to DCTMods\\SupplyCart\\out\\report.txt", "info")
+  return table.concat(lines, "\n")
 end
-DCT.key("F5", { "CONTROL", "SHIFT" }, function() L.guard("report", report_now) end)
+DCT.key("F5", { "CONTROL", "SHIFT" }, function() L.guard("report", L.bug_report) end)
 
 log("Supply Cart %s loaded, key %s, pushing %s", tostring(DCT.mod and DCT.mod.version), KEY, every_frame and "every frame" or "on a timer")
 

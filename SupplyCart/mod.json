@@ -1,7 +1,7 @@
 {
   "id": "SupplyCart",
   "name": "Supply Cart",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "users",
   "description": "A rolling supply cart. It holds parts like a supply shelf, and you can push it around the hall: look at it and press H to grab it, H again to park it.",
   "min_modkit": "0.8.7",
