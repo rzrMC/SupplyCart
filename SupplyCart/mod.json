@@ -1,0 +1,21 @@
+{
+  "id": "SupplyCart",
+  "name": "Supply Cart",
+  "version": "0.1.0",
+  "author": "users",
+  "description": "A rolling supply cart. It holds parts like a supply shelf, and you can push it around the hall: look at it and press H to grab it, H again to park it.",
+  "min_modkit": "0.8.7",
+  "multiplayer": "any",
+  "coop": "testing",
+  "settings": [
+    { "key": "key", "type": "key", "default": "H", "label": { "en": "Grab and park a cart" } },
+    { "key": "slow", "type": "bool", "default": true, "label": { "en": "Walk a bit slower while pushing" } },
+    { "key": "grid", "type": "bool", "default": true, "label": { "en": "Line the cart up with the build grid when you park it" },
+      "help": { "en": "Parks it the way the game places things, so building around it works right away. Off: it stays exactly where you let go." } },
+    { "key": "hints", "type": "bool", "default": true, "label": { "en": "Show the key when you look at a cart" } },
+    { "key": "crash_recorder", "type": "bool", "default": true, "label": { "en": "Crash recorder" },
+      "help": { "en": "Keeps a short record of what the mod did, so a crash can be fixed. Leave it on unless you're asked to turn it off." } },
+    { "key": "verbose", "type": "bool", "default": false, "label": { "en": "Detailed logs" },
+      "help": { "en": "Only if you're asked for them in a bug report." } }
+  ]
+}
