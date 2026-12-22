@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+- Fixed: if you pushed a cart and then left the game without pressing Save first, the cart could be a plain supply shelf the next time you loaded. The game saves itself when you leave, but where your carts stood wasn't saved along with it. Now it is
+- Bug reports also find my other mods when they were installed by hand
+
 ## 0.1.0
 - First version: a supply cart you build from the Supplies tab ($400), load like a supply shelf, and push around with H
 - It's the game's own supply shelf with a cart look (trays with two bays, 15 cm casters with brakes, a rubber grip handle), so parts go on and off with E like on any shelf

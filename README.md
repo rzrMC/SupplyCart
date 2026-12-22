@@ -69,7 +69,7 @@ Pick a different key if H is taken. The mod checks the game's own keys when a sa
 
 ## Is it safe / is it a cheat?
 
-It's three Lua scripts (`main.lua`, `hint.lua` and `rzrlog.lua`), a 3D model and a picture. No DLLs, no exe, no internet, no shell commands. It writes its logs in its own `out` folder, and a small list of which shelves are carts next to your save in `DCTMods\_saves\SupplyCart` (through the ModKit). For a bug report it also reads the logs of my other mods, if you have them, so everything is in one file.
+It's four Lua scripts (`main.lua`, `hint.lua`, `leaving.lua` and `rzrlog.lua`), a 3D model and a picture. No DLLs, no exe, no internet, no shell commands. It writes its logs in its own `out` folder, and a small list of which shelves are carts next to your save in `DCTMods\_saves\SupplyCart` (through the ModKit). For a bug report it also reads the logs of my other mods, if you have them, so everything is in one file.
 
 It doesn't give you anything. A cart costs what a shelf costs, and it holds what a shelf holds.
 
@@ -77,7 +77,7 @@ It doesn't give you anything. A cart costs what a shelf costs, and it holds what
 
 - Under the hood a cart is the game's own supply shelf with a cart look. That's why parts go on it like on any shelf, and why the game saves it and everything on it.
 - **Co-op:** only the host can push carts for now. Everyone in the session needs the mod.
-- **A cart turned into a plain shelf?** That can happen if a cart was moved by something else while the game saved. The mod keeps it on its list and tells you when the save loads. Look at the shelf and press **Ctrl+Shift+H** and it's a cart again. It costs nothing: a cart and a shelf are the same price.
+- **A cart turned into a plain shelf?** In 0.1.0 that could happen when you moved a cart and then left the game without saving first; 0.1.1 fixes that. It can still happen if a cart was moved by something else while the game saved, or after a crash. The mod keeps it on its list and tells you when the save loads. Look at the shelf and press **Ctrl+Shift+H** and it's a cart again. It costs nothing: a cart and a shelf are the same price.
 
 ## Uninstalling
 
